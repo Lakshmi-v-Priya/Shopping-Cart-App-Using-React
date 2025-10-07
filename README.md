@@ -38,13 +38,8 @@ Code for Shopping Cart
 Shopping cart.jsx 
 
 ```
-// shoppingcart.jsx
 import React, { useReducer, useMemo, useCallback, useRef } from "react";
-
-// Initial state of cart
 const initialState = [];
-
-// Reducer function to manage cart
 function cartReducer(state, action) {
   switch (action.type) {
     case "ADD_ITEM":
@@ -75,7 +70,6 @@ function cartReducer(state, action) {
   }
 }
 
-// Product Component
 function Product({ product, addToCart }) {
   return (
     <div style={{ border: "1px solid gray", padding: "10px", margin: "5px" }}>
@@ -86,12 +80,10 @@ function Product({ product, addToCart }) {
   );
 }
 
-// ShoppingCart Component
 function ShoppingCart() {
   const [cart, dispatch] = useReducer(cartReducer, initialState);
   const checkoutCount = useRef(0);
 
-  // Products available
   const products = [
     { id: 1, name: "Shoes", price: 50 },
     { id: 2, name: "Shirt", price: 30 },
@@ -99,7 +91,6 @@ function ShoppingCart() {
     { id: 4, name: "Bag", price: 60 }
   ];
 
-  // useCallback functions
   const addToCart = useCallback(item => dispatch({ type: "ADD_ITEM", payload: item }), []);
   const removeFromCart = useCallback(item => dispatch({ type: "REMOVE_ITEM", payload: item }), []);
   const handleCheckout = useCallback(() => {
@@ -108,10 +99,8 @@ function ShoppingCart() {
     dispatch({ type: "CLEAR_CART" });
   }, []);
 
-  // useMemo to calculate total price and discount
   const totalPrice = useMemo(() => {
     const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
-    // Apply 10% discount if total > 100
     return total > 100 ? total * 0.9 : total;
   }, [cart]);
 
