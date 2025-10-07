@@ -1,5 +1,6 @@
-## Shopping Cart App Using React
-
+### Shopping Cart App Using React
+## Name : Lakshmi Priya .V
+## Reg.No: 212223220049              
 Shopping Cart App
 Problem:
 
